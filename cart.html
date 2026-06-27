@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlipperZone: Shopping Cart</title>
+  <meta name="description" content="View items in your SlipperZone shopping cart, calculate taxes, edit item quantities, and proceed to checkout.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="nav-main">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-text">Slipper<span>Zone</span></div>
+      </a>
+
+      <div class="nav-location">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <div class="location-details">
+          <span class="loc-line1">Deliver to</span>
+          <span class="loc-line2">New York 10001</span>
+        </div>
+      </div>
+
+      <!-- Search Bar (redirects back to index.html with query parameters) -->
+      <div class="nav-search">
+        <select class="search-select" id="search-category">
+          <option value="all">All Departments</option>
+          <option value="Cozy Winter">Cozy Winter</option>
+          <option value="Summer Slide">Summer Slides</option>
+          <option value="Leather Luxury">Leather Luxury</option>
+          <option value="Orthotic Care">Orthotic Care</option>
+        </select>
+        <input type="text" class="search-input" id="search-input" placeholder="Search SlipperZone...">
+        <button class="search-button" id="search-btn">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-item">
+          <span class="nav-item-line1">Hello, Sign in</span>
+          <span class="nav-item-line2">Account & Lists
+            <svg viewBox="0 0 24 24" style="width:12px; height:12px; fill:currentColor; margin-left:2px;">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="nav-item">
+          <span class="nav-item-line1">Returns</span>
+          <span class="nav-item-line2">& Orders</span>
+        </div>
+
+        <!-- Shopping Cart (Links back to self but updates counter) -->
+        <div class="nav-cart" id="nav-cart-btn">
+          <div class="cart-icon-wrapper">
+            <span class="cart-count" id="cart-counter">0</span>
+            <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+          </div>
+          <span class="cart-text">Cart</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Menu -->
+    <div class="nav-sub">
+      <div class="nav-sub-item">
+        <div class="nav-sub-menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        All
+      </div>
+      <div class="nav-sub-item">Today's Deals</div>
+      <div class="nav-sub-item">Customer Service</div>
+      <div class="nav-sub-item">Registry</div>
+      <div class="nav-sub-item">Gift Cards</div>
+      <div class="nav-sub-item">Sell</div>
+    </div>
+  </header>
+
+  <!-- Cart Content Body -->
+  <main class="main-content">
+    
+    <div class="cart-page-layout">
+      <!-- Left Column: Cart items -->
+      <div class="cart-main-section" id="cart-main-container">
+        <div class="cart-header-row">
+          <h1>Shopping Cart</h1>
+          <span class="cart-header-price-label">Price</span>
+        </div>
+        
+        <!-- Cart Items dynamic container -->
+        <div id="cart-items-list">
+          <!-- Populated by cart.js -->
+        </div>
+
+        <!-- Subtotal under list -->
+        <div class="subtotal-summary-box" id="cart-items-subtotal" style="display: none;">
+          Subtotal (0 items): <strong style="font-weight:700; font-size:18px;">$0.00</strong>
+        </div>
+      </div>
+
+      <!-- Right Column: Billing & Summary -->
+      <div class="cart-sidebar-section" id="cart-summary-container" style="display: none;">
+        <h3 id="checkout-subtotal-label">Subtotal (0 items): $0.00</h3>
+        
+        <div class="cart-gift-option">
+          <input type="checkbox" id="gift-checkbox">
+          <label for="gift-checkbox">This order contains a gift</label>
+        </div>
+
+        <table class="checkout-summary-table">
+          <tr>
+            <td>Items Subtotal:</td>
+            <td id="summary-subtotal">$0.00</td>
+          </tr>
+          <tr>
+            <td>Shipping & handling:</td>
+            <td style="color: #007600;">FREE</td>
+          </tr>
+          <tr>
+            <td>Estimated tax (6%):</td>
+            <td id="summary-tax">$0.00</td>
+          </tr>
+          <tr class="total-row">
+            <td>Order Total:</td>
+            <td id="summary-total">$0.00</td>
+          </tr>
+        </table>
+
+        <button class="buy-box-btn btn-add-cart" id="checkout-btn" style="width: 100%; border-radius: 20px; font-weight: 500; font-size:14px; padding: 12px; margin-bottom: 0;">Proceed to Checkout</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-back-to-top" id="back-to-top">
+      Back to top
+    </div>
+
+    <div class="footer-links-grid">
+      <div class="footer-column">
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">About SlipperZone</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">SlipperZone Devices</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Make Money with Us</h4>
+        <ul>
+          <li><a href="#">Sell products on SlipperZone</a></li>
+          <li><a href="#">Sell on SlipperZone Business</a></li>
+          <li><a href="#">Become an Affiliate</a></li>
+          <li><a href="#">Advertise Your Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>SlipperZone Payment Products</h4>
+        <ul>
+          <li><a href="#">SlipperZone Rewards Card</a></li>
+          <li><a href="#">SlipperZone Store Card</a></li>
+          <li><a href="#">Shop with Points</a></li>
+          <li><a href="#">Reload Your Balance</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Let Us Help You</h4>
+        <ul>
+          <li><a href="#">Your Account</a></li>
+          <li><a href="#">Your Orders</a></li>
+          <li><a href="#">Shipping Rates & Policies</a></li>
+          <li><a href="#">Returns & Replacements</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">Slipper<span>Zone</span></div>
+      <p class="footer-copy">© 2026 SlipperZone.com, Inc. or its affiliates. Built with vanilla HTML, CSS, and JS. Designed for luxury feet.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="cart-toast">
+    <div class="toast-success-icon">✓</div>
+    <div class="toast-message" id="cart-toast-message">Item deleted from cart!</div>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

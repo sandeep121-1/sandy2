@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlipperZone: Slipper Details</title>
+  <meta name="description" content="Product detail specifications, customer ratings, available sizes, and color selections for SlipperZone product.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section (Same as home page for consistency) -->
+  <header>
+    <div class="nav-main">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-text">Slipper<span>Zone</span></div>
+      </a>
+
+      <div class="nav-location">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <div class="location-details">
+          <span class="loc-line1">Deliver to</span>
+          <span class="loc-line2">New York 10001</span>
+        </div>
+      </div>
+
+      <!-- Search Bar (redirects back to index.html with query parameters) -->
+      <div class="nav-search">
+        <select class="search-select" id="search-category">
+          <option value="all">All Departments</option>
+          <option value="Cozy Winter">Cozy Winter</option>
+          <option value="Summer Slide">Summer Slides</option>
+          <option value="Leather Luxury">Leather Luxury</option>
+          <option value="Orthotic Care">Orthotic Care</option>
+        </select>
+        <input type="text" class="search-input" id="search-input" placeholder="Search SlipperZone...">
+        <button class="search-button" id="search-btn">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-item">
+          <span class="nav-item-line1">Hello, Sign in</span>
+          <span class="nav-item-line2">Account & Lists
+            <svg viewBox="0 0 24 24" style="width:12px; height:12px; fill:currentColor; margin-left:2px;">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="nav-item">
+          <span class="nav-item-line1">Returns</span>
+          <span class="nav-item-line2">& Orders</span>
+        </div>
+
+        <a href="cart.html" class="nav-cart" id="nav-cart-btn" style="color: inherit; text-decoration: none;">
+          <div class="cart-icon-wrapper">
+            <span class="cart-count" id="cart-counter">0</span>
+            <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+          </div>
+          <span class="cart-text">Cart</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Menu -->
+    <div class="nav-sub">
+      <div class="nav-sub-item">
+        <div class="nav-sub-menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        All
+      </div>
+      <div class="nav-sub-item">Today's Deals</div>
+      <div class="nav-sub-item">Customer Service</div>
+      <div class="nav-sub-item">Registry</div>
+      <div class="nav-sub-item">Gift Cards</div>
+      <div class="nav-sub-item">Sell</div>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="breadcrumbs">
+    <a href="index.html">Slippers Home</a> <span>&rsaquo;</span> 
+    <a href="#" id="breadcrumb-category">Category</a> <span>&rsaquo;</span> 
+    <span id="breadcrumb-product-name" style="font-weight: 700; color: #111;">Product Title</span>
+  </div>
+
+  <!-- Main Product Detail Layout -->
+  <main class="main-content">
+    
+    <!-- Loading indicator (hidden after JS loads) -->
+    <div id="product-not-found" style="display: none; background: var(--white); padding: 45px; border-radius: 4px; box-shadow: var(--card-shadow); text-align: center;">
+      <h2 style="font-family: var(--header-font); font-weight:700; margin-bottom:12px;">Slipper Not Found</h2>
+      <p style="color: var(--text-light); margin-bottom: 20px;">We couldn't find the slipper product you were looking for.</p>
+      <a href="index.html" class="hero-btn">Return to Homepage</a>
+    </div>
+
+    <div class="detail-container" id="product-detail-layout">
+      <!-- Left Column: Image Viewer -->
+      <div class="image-viewer">
+        <div class="thumbnail-list" id="thumbnails-container">
+          <!-- Thumbnails loaded by JS -->
+        </div>
+        <div class="main-image-container">
+          <img src="" id="main-product-image" alt="Main Slipper Image">
+        </div>
+      </div>
+
+      <!-- Center Column: Detail Information -->
+      <div class="detail-info">
+        <div class="detail-brand">Brand: <a href="#" id="product-brand-link">Brand Name</a></div>
+        <h1 class="detail-title" id="product-title">Product Name</h1>
+        
+        <div class="detail-rating" id="product-rating-row">
+          <!-- Stars loaded by JS -->
+        </div>
+
+        <div class="detail-price-row">
+          <div class="price-main" id="product-price-display">
+            <!-- Price loaded by JS -->
+          </div>
+        </div>
+
+        <!-- Color Selector -->
+        <div class="option-selection">
+          <div class="option-title">Color: <span id="selected-color-label">Select color</span></div>
+          <div class="color-chips" id="color-chips-container">
+            <!-- Colors loaded by JS -->
+          </div>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="option-selection">
+          <div class="option-title">Size: <span id="selected-size-label">Select size</span></div>
+          <div class="size-chips" id="size-chips-container">
+            <!-- Sizes loaded by JS -->
+          </div>
+        </div>
+
+        <!-- Specs Table -->
+        <div class="option-selection">
+          <div class="option-title">Product Specifications</div>
+          <table class="specs-table" id="specs-table-body">
+            <!-- Specs loaded by JS -->
+          </table>
+        </div>
+
+        <!-- About bullet points -->
+        <div class="about-bullets-section">
+          <h4>About this item</h4>
+          <ul class="about-bullet-list" id="bullets-container">
+            <!-- Bullet lists loaded by JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: Buy Box -->
+      <div class="detail-buy-box">
+        <div class="buy-box-price" id="buybox-price-display">$0.00</div>
+        
+        <div class="buy-box-delivery">
+          FREE delivery <span id="delivery-date-display">Thursday, July 2</span>. Order within <span style="color: #c45500;">4 hrs 12 mins</span>.
+        </div>
+
+        <div class="buy-box-status">In Stock</div>
+
+        <div class="buy-box-qty">
+          <label for="qty-select">Qty:</label>
+          <select id="qty-select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <button class="buy-box-btn btn-add-cart" id="add-to-cart-btn">Add to Cart</button>
+        <button class="buy-box-btn btn-buy-now" id="buy-now-btn">Buy Now</button>
+
+        <div class="buy-box-secure">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+          Secure transaction
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-section" id="reviews-container-section">
+      <!-- Left Column: Ratings Summary & Histogram -->
+      <div class="reviews-summary">
+        <h3>Customer Reviews</h3>
+        
+        <div class="review-average-row" id="avg-stars-summary">
+          <!-- JS dynamic star display -->
+        </div>
+
+        <div class="total-ratings-count" id="total-reviews-count-label">0 global ratings</div>
+
+        <!-- Amazon-Style Histogram -->
+        <div class="histogram-table">
+          <!-- 5 star row -->
+          <div class="histogram-row">
+            <span class="histogram-label">5 star</span>
+            <div class="histogram-bar-bg">
+              <div class="histogram-bar-fill" id="bar-5-star"></div>
+            </div>
+            <span class="histogram-percentage" id="pct-5-star">0%</span>
+          </div>
+          <!-- 4 star row -->
+          <div class="histogram-row">
+            <span class="histogram-label">4 star</span>
+            <div class="histogram-bar-bg">
+              <div class="histogram-bar-fill" id="bar-4-star"></div>
+            </div>
+            <span class="histogram-percentage" id="pct-4-star">0%</span>
+          </div>
+          <!-- 3 star row -->
+          <div class="histogram-row">
+            <span class="histogram-label">3 star</span>
+            <div class="histogram-bar-bg">
+              <div class="histogram-bar-fill" id="bar-3-star"></div>
+            </div>
+            <span class="histogram-percentage" id="pct-3-star">0%</span>
+          </div>
+          <!-- 2 star row -->
+          <div class="histogram-row">
+            <span class="histogram-label">2 star</span>
+            <div class="histogram-bar-bg">
+              <div class="histogram-bar-fill" id="bar-2-star"></div>
+            </div>
+            <span class="histogram-percentage" id="pct-2-star">0%</span>
+          </div>
+          <!-- 1 star row -->
+          <div class="histogram-row">
+            <span class="histogram-label">1 star</span>
+            <div class="histogram-bar-bg">
+              <div class="histogram-bar-fill" id="bar-1-star"></div>
+            </div>
+            <span class="histogram-percentage" id="pct-1-star">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Individual Customer Reviews -->
+      <div class="reviews-list-container">
+        <h4>Top reviews from the United States</h4>
+        <div id="reviews-list">
+          <!-- JS loaded review items -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer Section (Same as home page) -->
+  <footer>
+    <div class="footer-back-to-top" id="back-to-top">
+      Back to top
+    </div>
+
+    <div class="footer-links-grid">
+      <div class="footer-column">
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">About SlipperZone</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">SlipperZone Devices</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Make Money with Us</h4>
+        <ul>
+          <li><a href="#">Sell products on SlipperZone</a></li>
+          <li><a href="#">Sell on SlipperZone Business</a></li>
+          <li><a href="#">Become an Affiliate</a></li>
+          <li><a href="#">Advertise Your Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>SlipperZone Payment Products</h4>
+        <ul>
+          <li><a href="#">SlipperZone Rewards Card</a></li>
+          <li><a href="#">SlipperZone Store Card</a></li>
+          <li><a href="#">Shop with Points</a></li>
+          <li><a href="#">Reload Your Balance</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Let Us Help You</h4>
+        <ul>
+          <li><a href="#">Your Account</a></li>
+          <li><a href="#">Your Orders</a></li>
+          <li><a href="#">Shipping Rates & Policies</a></li>
+          <li><a href="#">Returns & Replacements</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">Slipper<span>Zone</span></div>
+      <p class="footer-copy">© 2026 SlipperZone.com, Inc. or its affiliates. Built with vanilla HTML, CSS, and JS. Designed for luxury feet.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="cart-toast">
+    <div class="toast-success-icon">✓</div>
+    <div class="toast-message" id="cart-toast-message">Added to Cart!</div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="product-detail.js"></script>
+</body>
+</html>

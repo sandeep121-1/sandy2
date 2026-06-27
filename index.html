@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlipperZone.com: Shop Slippers for Men, Women & Kids - Online Shopping</title>
+  <meta name="description" content="Shop SlipperZone for the best slippers, cozy slides, leather moccasins, and orthopedic shoes. Free shipping and low prices on top slippers brands.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <!-- Main Top Navigation -->
+    <div class="nav-main">
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" id="nav-logo">
+        <div class="logo-text">Slipper<span>Zone</span></div>
+      </a>
+
+      <!-- Location Pin -->
+      <div class="nav-location">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <div class="location-details">
+          <span class="loc-line1">Deliver to</span>
+          <span class="loc-line2">New York 10001</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="nav-search">
+        <select class="search-select" id="search-category">
+          <option value="all">All Departments</option>
+          <option value="Cozy Winter">Cozy Winter</option>
+          <option value="Summer Slide">Summer Slides</option>
+          <option value="Leather Luxury">Leather Luxury</option>
+          <option value="Orthotic Care">Orthotic Care</option>
+        </select>
+        <input type="text" class="search-input" id="search-input" placeholder="Search SlipperZone...">
+        <button class="search-button" id="search-btn">
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Menus -->
+      <div class="nav-right">
+        <!-- Account / Lists -->
+        <div class="nav-item">
+          <span class="nav-item-line1">Hello, Sign in</span>
+          <span class="nav-item-line2">Account & Lists
+            <svg viewBox="0 0 24 24" style="width:12px; height:12px; fill:currentColor; margin-left:2px;">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Returns & Orders -->
+        <div class="nav-item">
+          <span class="nav-item-line1">Returns</span>
+          <span class="nav-item-line2">& Orders</span>
+        </div>
+
+        <!-- Shopping Cart -->
+        <a href="cart.html" class="nav-cart" id="nav-cart-btn" style="color: inherit; text-decoration: none;">
+          <div class="cart-icon-wrapper">
+            <span class="cart-count" id="cart-counter">0</span>
+            <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+          </div>
+          <span class="cart-text">Cart</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Menu -->
+    <div class="nav-sub">
+      <div class="nav-sub-item">
+        <div class="nav-sub-menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        All
+      </div>
+      <div class="nav-sub-item">Today's Deals</div>
+      <div class="nav-sub-item">Customer Service</div>
+      <div class="nav-sub-item">Registry</div>
+      <div class="nav-sub-item">Gift Cards</div>
+      <div class="nav-sub-item">Sell</div>
+    </div>
+  </header>
+
+  <!-- Hero Carousel Section -->
+  <div class="hero-container">
+    <div class="hero-slider" id="hero-slider">
+      <!-- Slide 1 -->
+      <div class="hero-slide">
+        <img src="images/fleece_slippers.png" alt="Winter Fleece Slippers Banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Cozy Comfort for Cold Mornings</h1>
+          <p>Discover our best-selling fleece-lined slippers with memory foam cushioning. Keep your feet warm, plush, and supported all winter long.</p>
+          <a href="product.html?id=cozy-fleece" class="hero-btn">Shop Cozy steps</a>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="hero-slide">
+        <img src="images/summer_slides.png" alt="Summer Slides Banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Step into Summer Comfort</h1>
+          <p>Ergonomic, lightweight, and completely waterproof. The CloudWalk EVA slide sandals are perfect for beaches, pools, gym showers, and home lounging.</p>
+          <a href="product.html?id=summer-slides" class="hero-btn">Shop CloudWalk Slides</a>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="hero-slide">
+        <img src="images/leather_slippers.png" alt="Luxury Leather Slippers Banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Classic Moccasin Luxury</h1>
+          <p>Indulge in hand-stitched premium top-grain leather moccasins. Features dual-density latex memory foam sole and genuine soft suede lining.</p>
+          <a href="product.html?id=leather-luxury" class="hero-btn">Shop Leather Moccasins</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-arrow arrow-left" id="carousel-left">
+      <svg viewBox="0 0 24 24">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+    <button class="carousel-arrow arrow-right" id="carousel-right">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Content Body -->
+  <main class="main-content">
+    
+    <!-- Category Cards Section (Amazon Style Grid cards overlapping Hero) -->
+    <div class="category-cards-grid">
+      <!-- Card 1 -->
+      <div class="category-card">
+        <h3>Warm Winter Comfort</h3>
+        <div class="category-card-img-container">
+          <img src="images/fleece_slippers.png" alt="Winter Slippers">
+        </div>
+        <a href="product.html?id=cozy-fleece" class="category-card-link">Shop Cozy Winter Slippers</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="category-card">
+        <h3>Summer Slides & Sandals</h3>
+        <div class="category-card-img-container">
+          <img src="images/summer_slides.png" alt="Summer Slides">
+        </div>
+        <a href="product.html?id=summer-slides" class="category-card-link">Explore waterproof slides</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="category-card">
+        <h3>Luxury Leather Moccasins</h3>
+        <div class="category-card-img-container">
+          <img src="images/leather_slippers.png" alt="Leather Slippers">
+        </div>
+        <a href="product.html?id=leather-luxury" class="category-card-link">View premium moccasins</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="category-card">
+        <h3>Orthotic Care & Support</h3>
+        <div class="category-card-img-container">
+          <img src="images/orthotic_slippers.png" alt="Orthopedic Slippers">
+        </div>
+        <a href="product.html?id=ortho-comfort" class="category-card-link">Discover arch support care</a>
+      </div>
+    </div>
+
+    <!-- Product list (Exploration Grid) -->
+    <div class="product-row-section">
+      <div class="product-row-title" id="products-section-title">Explore All Premium Slippers</div>
+      <div class="products-grid" id="products-grid-container">
+        <!-- Dynamically rendered slipper cards will go here -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-back-to-top" id="back-to-top">
+      Back to top
+    </div>
+
+    <div class="footer-links-grid">
+      <div class="footer-column">
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">About SlipperZone</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">SlipperZone Devices</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Make Money with Us</h4>
+        <ul>
+          <li><a href="#">Sell products on SlipperZone</a></li>
+          <li><a href="#">Sell on SlipperZone Business</a></li>
+          <li><a href="#">Become an Affiliate</a></li>
+          <li><a href="#">Advertise Your Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>SlipperZone Payment Products</h4>
+        <ul>
+          <li><a href="#">SlipperZone Rewards Card</a></li>
+          <li><a href="#">SlipperZone Store Card</a></li>
+          <li><a href="#">Shop with Points</a></li>
+          <li><a href="#">Reload Your Balance</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Let Us Help You</h4>
+        <ul>
+          <li><a href="#">Your Account</a></li>
+          <li><a href="#">Your Orders</a></li>
+          <li><a href="#">Shipping Rates & Policies</a></li>
+          <li><a href="#">Returns & Replacements</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">Slipper<span>Zone</span></div>
+      <p class="footer-copy">© 2026 SlipperZone.com, Inc. or its affiliates. Built with vanilla HTML, CSS, and JS. Designed for luxury feet.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="cart-toast">
+    <div class="toast-success-icon">✓</div>
+    <div class="toast-message" id="cart-toast-message">Added to Cart!</div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
