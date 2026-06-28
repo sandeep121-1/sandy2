@@ -7,6 +7,56 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchCategory = document.getElementById('search-category');
   const cartCounter = document.getElementById('cart-counter');
   const backToTopBtn = document.getElementById('back-to-top');
+  const subNavItems = document.querySelectorAll('.nav-sub-item');
+  const subNavPanelTitle = document.getElementById('nav-sub-panel-title');
+  const subNavPanelText = document.getElementById('nav-sub-panel-text');
+
+  const subNavContent = {
+    all: {
+      title: 'All Categories',
+      text: 'Explore the newest seasonal slippers, daily offers, and premium comfort picks.'
+    },
+    deals: {
+      title: 'Today\'s Deals',
+      text: 'Enjoy limited-time offers on cozy winter slippers, summer slides, and premium leather picks.'
+    },
+    service: {
+      title: 'Customer Service',
+      text: 'Need help? Call our care team at 1-800-SLIPPER or chat with us anytime for order support.'
+    },
+    registry: {
+      title: 'Registry',
+      text: 'Create a gift registry for weddings, baby showers, and housewarmings with comfort-first picks.'
+    },
+    giftcards: {
+      title: 'Gift Cards',
+      text: 'Send a gift card for $25, $50, or $100 and let your loved one choose their favorite pair.'
+    },
+    sell: {
+      title: 'Sell with Us',
+      text: 'Start selling your slipper collections and reach shoppers looking for cozy, stylish comfort.'
+    }
+  };
+
+  function updateSubNavPanel(panelKey) {
+    const content = subNavContent[panelKey] || subNavContent.all;
+    if (subNavPanelTitle) {
+      subNavPanelTitle.textContent = content.title;
+    }
+    if (subNavPanelText) {
+      subNavPanelText.textContent = content.text;
+    }
+
+    subNavItems.forEach((item) => {
+      item.classList.toggle('active', item.dataset.panel === panelKey);
+    });
+  }
+
+  subNavItems.forEach((item) => {
+    item.addEventListener('click', () => updateSubNavPanel(item.dataset.panel));
+  });
+
+  updateSubNavPanel('all');
 
   // Carousel References
   const slider = document.getElementById('hero-slider');

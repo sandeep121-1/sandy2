@@ -79,19 +79,23 @@
 
     <!-- Sub Navigation Menu -->
     <div class="nav-sub">
-      <div class="nav-sub-item">
+      <a class="nav-sub-item active" href="index.html" data-panel="all">
         <div class="nav-sub-menu-icon">
           <span></span>
           <span></span>
           <span></span>
         </div>
         All
-      </div>
-      <div class="nav-sub-item">Today's Deals</div>
-      <div class="nav-sub-item">Customer Service</div>
-      <div class="nav-sub-item">Registry</div>
-      <div class="nav-sub-item">Gift Cards</div>
-      <div class="nav-sub-item">Sell</div>
+      </a>
+      <a class="nav-sub-item" href="deals.html" data-panel="deals">Today's Deals</a>
+      <a class="nav-sub-item" href="customer-service.html" data-panel="service">Customer Service</a>
+      <a class="nav-sub-item" href="registry.html" data-panel="registry">Registry</a>
+      <a class="nav-sub-item" href="gift-cards.html" data-panel="giftcards">Gift Cards</a>
+      <a class="nav-sub-item" href="sell.html" data-panel="sell">Sell</a>
+    </div>
+    <div class="nav-sub-panel" id="nav-sub-panel" aria-live="polite">
+      <div class="nav-sub-panel-title" id="nav-sub-panel-title">All Categories</div>
+      <p id="nav-sub-panel-text">Explore the newest seasonal slippers, daily offers, and premium comfort picks.</p>
     </div>
   </header>
 
